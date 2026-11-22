@@ -478,7 +478,12 @@
 
     // Доступ для перевірки з консолі браузера, наприклад:
     // ViaTripCalculator.calculate({ country: 'spain', days: 7, people: 2, interests: ['culture', 'food'] })
-    window.ViaTripCalculator = { calculate, getSeason };
+    window.ViaTripCalculator = {
+        calculate,
+        getSeason,
+        // Ліміт бюджету на людину (число, Infinity для «Без обмежень» або null, якщо ключ невідомий)
+        getBudgetLimit: (key) => (has(BUDGET_LIMIT, key) ? BUDGET_LIMIT[key] : null)
+    };
 
     document.addEventListener('DOMContentLoaded', init);
 }());

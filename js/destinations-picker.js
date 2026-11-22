@@ -15,47 +15,20 @@
     'use strict';
 
     /* =========================================================
-       1. Дані: країни та їхні міста (невелика «база даних» у вигляді таблиці)
+       1. Дані: країни та їхні міста беруться з єдиної бази (js/data/places.js)
        ========================================================= */
 
-    const DESTINATIONS = [
-        { value: 'italy', label: 'Італія', cities: [
-            { value: 'rome', label: 'Рим' },
-            { value: 'florence', label: 'Флоренція' },
-            { value: 'venice', label: 'Венеція' },
-            { value: 'milan', label: 'Мілан' }
-        ] },
-        { value: 'france', label: 'Франція', cities: [
-            { value: 'paris', label: 'Париж' },
-            { value: 'nice', label: 'Ніцца' },
-            { value: 'lyon', label: 'Ліон' },
-            { value: 'marseille', label: 'Марсель' }
-        ] },
-        { value: 'spain', label: 'Іспанія', cities: [
-            { value: 'barcelona', label: 'Барселона' },
-            { value: 'madrid', label: 'Мадрид' },
-            { value: 'seville', label: 'Севілья' },
-            { value: 'valencia', label: 'Валенсія' }
-        ] },
-        { value: 'greece', label: 'Греція', cities: [
-            { value: 'athens', label: 'Афіни' },
-            { value: 'thessaloniki', label: 'Салоніки' },
-            { value: 'santorini', label: 'Санторіні' },
-            { value: 'heraklion', label: 'Іракліон' }
-        ] },
-        { value: 'portugal', label: 'Португалія', cities: [
-            { value: 'lisbon', label: 'Лісабон' },
-            { value: 'porto', label: 'Порту' },
-            { value: 'faro', label: 'Фару' },
-            { value: 'sintra', label: 'Сінтра' }
-        ] },
-        { value: 'germany', label: 'Німеччина', cities: [
-            { value: 'berlin', label: 'Берлін' },
-            { value: 'munich', label: 'Мюнхен' },
-            { value: 'hamburg', label: 'Гамбург' },
-            { value: 'cologne', label: 'Кельн' }
-        ] }
-    ];
+    // Захист: без бази даних поля вибору не запускаються, а сторінка продовжує працювати
+    if (!window.ViaData) {
+        console.warn('Вибір країни й міста: не завантажено js/data/places.js.');
+        return;
+    }
+
+    const DESTINATIONS = window.ViaData.countries.map((country) => ({
+        value: country.id,
+        label: country.name,
+        cities: window.ViaData.citiesOf(country.id).map((city) => ({ value: city.id, label: city.name }))
+    }));
 
     /* =========================================================
        2. Tailwind-класи станів поля

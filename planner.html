@@ -246,8 +246,8 @@
                         <li class="flex items-start gap-3 text-[13px] leading-snug text-text-light"><i class="fa-solid fa-check mt-0.5 text-[12px] text-white" aria-hidden="true"></i>Час на переїзди між містами</li>
                         <li class="flex items-start gap-3 text-[13px] leading-snug text-text-light"><i class="fa-solid fa-check mt-0.5 text-[12px] text-white" aria-hidden="true"></i>Сезон і кількість денного світла</li>
                     </ul>
-                    <button type="button" disabled class="inline-flex cursor-not-allowed items-center justify-center whitespace-nowrap rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-primary opacity-60">Створити маршрут</button>
-                    <p class="mt-4 text-xs leading-relaxed text-text-light">Маршрут не буде збережено або створено до підключення серверної логіки.</p>
+                    <button id="create-route" type="button" disabled aria-describedby="create-route-status" class="inline-flex cursor-not-allowed items-center justify-center whitespace-nowrap rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-primary opacity-60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Створити маршрут</button>
+                    <p id="create-route-status" class="mt-4 text-xs leading-relaxed text-text-light" aria-live="polite">Оберіть країну й місто, щоб створити маршрут.</p>
                 </aside>
             </form>
         </section>
@@ -492,10 +492,18 @@
     </script>
 
     <!-- Вибір країни та міста (поля з підказками) -->
+    <script src="js/data/places.js"></script>
     <script src="js/destinations-picker.js"></script>
 
     <!-- Калькулятор орієнтовної вартості подорожі (логіка розрахунку та перевірка даних) -->
     <script src="js/widget.js"></script>
 
+    <!-- Створення маршруту: генератор, сховище (чернетка) та кнопка «Створити маршрут» -->
+    <script src="js/route-generator.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/planner-route.js"></script>
+
+    <!-- Стан входу в шапці -->
+    <script src="js/auth.js"></script>
 </body>
 </html>
