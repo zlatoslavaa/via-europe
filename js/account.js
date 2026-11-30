@@ -159,7 +159,7 @@
     }
 
     function cardImage(info) {
-        const sizes = 'h-[160px] w-full sm:h-[200px]';
+        const sizes = 'h-[160px] w-full sm:h-[250px]';   // як на картках країн
         const placeholder = () => {
             const box = el('div', `flex ${sizes} items-center justify-center bg-secondary text-muted`);
             const icon = el('i', 'fa-regular fa-image text-2xl');

@@ -184,7 +184,7 @@
 
     /** Зображення зупинки; якщо файлу немає, показуємо нейтральну заглушку. */
     function stopImage(stop) {
-        const sizes = 'h-[110px] w-full sm:h-[150px]';
+        const sizes = 'h-[160px] w-full sm:h-[250px]';   // як на картках країн
         const placeholder = () => {
             const box = el('div', `flex ${sizes} items-center justify-center bg-secondary text-muted`);
             box.appendChild(el('i', 'fa-regular fa-image text-xl'));
@@ -204,15 +204,15 @@
     }
 
     function stopCard(stop) {
-        const card = el('div', 'overflow-hidden rounded-lg border border-border bg-white');
+        const card = el('div', 'overflow-hidden rounded-xl border border-border bg-white transition-shadow duration-300 hover:shadow-md');
         card.appendChild(stopImage(stop));
-        const body = el('div', 'p-2.5 sm:p-3');
+        const body = el('div', 'p-3 sm:p-[18px]');
         if (stop.time) {
-            body.appendChild(el('span', 'mb-1.5 inline-block rounded bg-secondary px-2 py-1 text-[10px] font-semibold tracking-[1.5px] text-muted', stop.time));
+            body.appendChild(el('span', 'mb-2 inline-block rounded bg-secondary px-2 py-1 text-[10px] font-semibold tracking-[1.5px] text-muted', stop.time));
         }
-        body.appendChild(el('h4', 'm-0 font-heading text-xs font-bold sm:text-sm', stop.name));
+        body.appendChild(el('h4', 'mb-1 mt-0 font-heading text-sm font-bold sm:text-[17px]', stop.name));
         if (stop.description) {
-            body.appendChild(el('p', 'mb-0 mt-1 text-[11px] leading-snug text-muted', stop.description));
+            body.appendChild(el('p', 'm-0 text-xs leading-snug text-muted sm:text-[13px]', stop.description));
         }
         card.appendChild(body);
         return card;

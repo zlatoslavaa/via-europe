@@ -17,6 +17,9 @@ const REGEX_PHONE = /^\+380\d{9}$/;
 // Email: локальна частина @ домен (можливі піддомени) . зона з мінімум 2 літер
 const REGEX_EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
+// Ім'я: лише українські та англійські літери
+const REGEX_NAME = /^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$/u;
+
 const MIN_NAME_LENGTH = 2;      // мінімальна довжина імені
 const MIN_MESSAGE_LENGTH = 10;  // мінімальна довжина повідомлення
 
@@ -117,7 +120,11 @@ function clearError(input, errorElement) {
    5. Правила (чисті перевірки без зміни інтерфейсу)
    ========================================================= */
 
-const isNameValid = () => nameInput.value.trim().length >= MIN_NAME_LENGTH;
+const isNameValid = () => {
+    const name = nameInput.value.trim();
+
+    return name.length >= MIN_NAME_LENGTH && REGEX_NAME.test(name);
+};
 const isEmailValid = () => REGEX_EMAIL.test(emailInput.value);
 const isPhoneValid = () => REGEX_PHONE.test(phoneInput.value);
 const isMessageValid = () => messageInput.value.trim().length >= MIN_MESSAGE_LENGTH;
@@ -209,6 +216,14 @@ const fields = [
 // Поля, з якими користувач уже «попрацював» (вийшов із них або спробував надіслати форму)
 const touchedFields = new Set();
 
+// Дозволяємо вводити лише українські та англійські літери,
+// пробіли, апострофи та дефіси.
+nameInput.addEventListener('input', () => {
+    nameInput.value = nameInput.value.replace(
+        /[^A-Za-zА-Яа-яІіЇїЄєҐґ '-]/gu,
+        ''
+    );
+});
 /**
  * Подія input.
  * - Поле вже «торкнуте»: повна перевірка на кожен символ (помилка зникає одразу після виправлення).

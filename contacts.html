@@ -71,7 +71,7 @@
         <nav class="hidden flex-nowrap items-center gap-7 md:flex" aria-label="Основна навігація">
             <a href="index.html" class="whitespace-nowrap rounded-sm text-sm font-medium text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Головна</a>
             <a href="countries.html" class="whitespace-nowrap rounded-sm text-sm font-medium text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Країни</a>
-            <a href="countries.html" class="whitespace-nowrap rounded-sm text-sm font-medium text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Міста</a>
+
             <a href="planner.html" class="whitespace-nowrap rounded-sm text-sm font-medium text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Планер</a>
             <a href="account.html" class="whitespace-nowrap rounded-sm text-sm font-medium text-primary transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary">Мій профіль</a>
         </nav>
@@ -110,7 +110,7 @@
         <nav class="flex flex-col gap-1" aria-label="Мобільна навігація">
             <a href="index.html" class="mobile-link rounded-sm border-b border-border py-3 text-base font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary">Головна</a>
             <a href="countries.html" class="mobile-link rounded-sm border-b border-border py-3 text-base font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary">Країни</a>
-            <a href="index.html#destinations" class="mobile-link rounded-sm border-b border-border py-3 text-base font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary">Міста</a>
+
             <a href="planner.html" class="mobile-link rounded-sm border-b border-border py-3 text-base font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary">Планер</a>
             <a href="account.html" class="mobile-link rounded-sm border-b border-border py-3 text-base font-medium text-primary transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary">Мій профіль</a>
         </nav>
@@ -169,25 +169,6 @@
                         <p id="usernameError" class="mt-1.5 hidden text-sm text-red-600">Введіть ім'я (мінімум 2 символи).</p>
                     </div>
 
-                    <!-- Email (від md — у парі з телефоном) -->
-                    <div>
-                        <label for="email" class="mb-1.5 block text-sm font-medium text-primary">Електронна пошта</label>
-                        <div class="relative">
-                            <i class="fa-regular fa-envelope pointer-events-none absolute left-4 text-muted top-1/2 -translate-y-1/2" aria-hidden="true"></i>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                autocomplete="email"
-                                required
-                                aria-describedby="emailError"
-                                aria-invalid="false"
-                                class="block min-h-12 w-full rounded-lg border border-border bg-white py-3 pl-11 pr-4 text-base text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary"
-                            >
-                        </div>
-                        <p id="emailError" class="mt-1.5 hidden text-sm text-red-600">Введіть коректну електронну адресу.</p>
-                    </div>
-
                     <!-- Телефон -->
                     <div>
                         <label for="phone" class="mb-1.5 block text-sm font-medium text-primary">Номер телефону</label>
@@ -208,6 +189,27 @@
                         <p id="phoneHint" class="mt-1.5 text-sm text-muted">Формат: +380XXXXXXXXX (без пробілів і дужок).</p>
                         <p id="phoneError" class="mt-1.5 hidden text-sm text-red-600">Введіть номер у форматі +380XXXXXXXXX.</p>
                     </div>
+
+                    <!-- Email (від md — у парі з телефоном) -->
+                    <div>
+                        <label for="email" class="mb-1.5 block text-sm font-medium text-primary">Електронна пошта</label>
+                        <div class="relative">
+                            <i class="fa-regular fa-envelope pointer-events-none absolute left-4 text-muted top-1/2 -translate-y-1/2" aria-hidden="true"></i>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                                aria-describedby="emailError"
+                                aria-invalid="false"
+                                class="block min-h-12 w-full rounded-lg border border-border bg-white py-3 pl-11 pr-4 text-base text-primary transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-primary"
+                            >
+                        </div>
+                        <p id="emailError" class="mt-1.5 hidden text-sm text-red-600">Введіть коректну електронну адресу.</p>
+                    </div>
+
+                    
 
                     <!-- Повідомлення (на всю ширину) -->
                     <div class="md:col-span-2">
@@ -267,7 +269,7 @@
                             </span>
                             <div>
                                 <p class="text-sm font-semibold">Питання про маршрути</p>
-                                <p class="mt-1 text-[13px] text-text-light">Напрямки, тривалість поїздки та робота AI-планувальника.</p>
+                                <p class="mt-1 text-[13px] text-text-light">Напрямки, тривалість та орієнтовна вартість поїздки.</p>
                             </div>
                         </li>
                         <li class="flex gap-4">
