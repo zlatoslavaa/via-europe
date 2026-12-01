@@ -45,7 +45,7 @@
   
   .hero {
     background-color: var(--color-primary);
-    background-image: url('../assets/images/hero.jpg');
+    background-image: url('../assets/images/hero.webp');
     background-position: center 52%;
     background-repeat: no-repeat;
     background-size: cover;
