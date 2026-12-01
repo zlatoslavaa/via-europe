@@ -46,6 +46,7 @@
     const LATEST_START = 21;       // пізніше цієї години візит не починаємо
 
     const DAYS_PER_CITY = 3;       // приблизно одне місто на 3 дні
+    const NEARBY_RADIUS_KM = 40;   // режим «місто й околиці»: беремо лише міста в цьому радіусі від вибраного
     const MAX_DAYS = 365;
     const MAX_PEOPLE = 100;
     const MAX_WISHES = 500;
@@ -59,10 +60,187 @@
         greece: 'Греції', portugal: 'Португалії', germany: 'Німеччині'
     };
     const CITY_LOC = {
-        rome: 'Римі', florence: 'Флоренції', venice: 'Венеції', milan: 'Мілані',
-        paris: 'Парижі', nice: 'Ніцці', lyon: 'Ліоні', bordeaux: 'Бордо',
-        barcelona: 'Барселоні', madrid: 'Мадриді', seville: 'Севільї', valencia: 'Валенсії',
-        athens: 'Афінах', thessaloniki: 'Салоніках', santorini: 'Санторіні', heraklion: 'Іракліоні',
+// italy
+        arezzo: 'Ареццо',
+        bellagio: 'Белладжо',
+        bergamo: 'Бергамо',
+        'borghetto-sul-mincio': 'Боргетто-суль-Мінчо',
+        bracciano: 'Браччано',
+        burano: 'Бурано',
+        varenna: 'Варенні',
+        venice: 'Венеції',
+        verona: 'Вероні',
+        vicenza: 'Віченці',
+        ercolano: 'Ерколано',
+        caserta: 'Казерті',
+        'castel-gandolfo': 'Кастель-Гандольфо',
+        chioggia: 'Кьоджі',
+        como: 'Комо',
+        lucca: 'Лукці',
+        mantova: 'Мантуї',
+        milan: 'Мілані',
+        monza: 'Монці',
+        murano: 'Мурано',
+        naples: 'Неаполі',
+        orvieto: 'Орвієто',
+        'ostia-antica': 'Остії-Антиці',
+        padua: 'Падуї',
+        pavia: 'Павії',
+        'peschiera-del-garda': 'Песк’єрі-дель-Гарда',
+        pisa: 'Пізі',
+        pompei: 'Помпеях',
+        pozzuoli: 'Поццуолі',
+        procida: 'Проциді',
+        rome: 'Римі',
+        'san-gimignano': 'Сан-Джиміньяно',
+        siena: 'Сієні',
+        sirmione: 'Сірміоне',
+        soave: 'Соаве',
+        sorrento: 'Сорренто',
+        tivoli: 'Тіволі',
+        torcello: 'Торчелло',
+        treviso: 'Тревізо',
+        fiesole: 'Ф’єзоле',
+        florence: 'Флоренції',
+        frascati: 'Фраскаті',
+// france
+        'aix-en-provence': 'Екс-ан-Провансі',
+        allauch: 'Алоші',
+        andlau: 'Андло',
+        antibes: 'Антібі',
+        'auvers-sur-oise': 'Овер-сюр-Уазі',
+        barr: 'Баррі',
+        blaye: 'Бле',
+        bordeaux: 'Бордо',
+        'bourg-sur-gironde': 'Бур-сюр-Жиронді',
+        'cadillac-sur-garonne': 'Кадіяк-сюр-Гаронні',
+        caen: 'Кані',
+        cannes: 'Каннах',
+        'carry-le-rouet': 'Каррі-ле-Руе',
+        cassis: 'Кассісі',
+        cremieu: 'Крем’є',
+        'dambach-la-ville': 'Дамба-ла-Вілі',
+        etretat: 'Етреті',
+        eze: 'Езі',
+        'la-ciotat': 'Ла-Сьйота',
+        libourne: 'Лібурні',
+        lyon: 'Ліоні',
+        marseille: 'Марселі',
+        martigues: 'Мартігу',
+        meaux: 'Мо',
+        menton: 'Ментоні',
+        molsheim: 'Мольсемі',
+        nice: 'Ніцці',
+        obernai: 'Оберне',
+        oingt: 'Oingt',
+        paris: 'Парижі',
+        perouges: 'Перужі',
+        rions: 'Ріоні',
+        rosheim: 'Росгаймі',
+        'saint-emilion': 'Сен-Емільйоні',
+        'saint-germain-en-laye': 'Сен-Жермен-ан-Ле',
+        senlis: 'Санлісі',
+        strasbourg: 'Страсбурзі',
+        trevoux: 'Треву',
+        versailles: 'Версалі',
+        vienne: 'В’єні',
+        villefranche: 'Вільфранш-сюр-Мері',
+        'villefranche-sur-saone': 'Вільфранш-сюр-Соні',
+// spain
+        avila: 'Авілі',
+        albufera: 'Альбуфері',
+        'alcala-de-henares': 'Алькала-де-Енаресі',
+        almunecar: 'Альмуньєкарі',
+        aranjuez: 'Аранхуесі',
+        barcelona: 'Барселоні',
+        bermeo: 'Бермео',
+        bilbao: 'Більбао',
+        valencia: 'Валенсії',
+        'vitoria-gasteiz': 'Віторії-Гастейс',
+        gernika: 'Герніці',
+        getaria: 'Гетарії',
+        granada: 'Гранаді',
+        guadix: 'Гуадіксі',
+        'el-escorial': 'Ескоріалі',
+        girona: 'Жироні',
+        italica: 'Італіці',
+        cadiz: 'Кадісі',
+        carmona: 'Кармоні',
+        'castro-urdiales': 'Кастро-Урдіалесі',
+        cullera: 'Кульєрі',
+        madrid: 'Мадриді',
+        montserrat: 'Монсерраті',
+        montefrio: 'Монтефріо',
+        morella: 'Морельї',
+        nerja: 'Нерсі',
+        osuna: 'Осуні',
+        pampaneira: 'Пампанейрі',
+        peniscola: 'Пеньїсколі',
+        ronda: 'Ронді',
+        sagunto: 'Сагунто',
+        'san-sebastian': 'Сан-Себастьяні',
+        seville: 'Севільї',
+        segovia: 'Сеговії',
+        sitges: 'Сіджесі',
+        tarragona: 'Таррагоні',
+        toledo: 'Толедо',
+        'tossa-de-mar': 'Тосса-де-Марі',
+        figueres: 'Фігерасі',
+        frigiliana: 'Фріхіліані',
+        xativa: 'Хативі',
+        'jerez-de-la-frontera': 'Херес-де-ла-Фронтері',
+// greece
+        'agios-nikolaos': 'Агіос-Ніколаосі',
+        'agia-pelagia': 'Агія-Пелагії',
+        archangelos: 'Архангелосі',
+        archanes: 'Арханесі',
+        athens: 'Афінах',
+        afytos: 'Афітосі',
+        balos: 'Балосі',
+        vergina: 'Вергіні',
+        georgioupolis: 'Георгіуполісі',
+        hydra: 'Гідрі',
+        delphi: 'Дельфах',
+        aegina: 'Егіні',
+        edessa: 'Едесі',
+        embonas: 'Ембонасі',
+        epidaurus: 'Епідаврі',
+        imerovigli: 'Імеровіглі',
+        heraklion: 'Іракліоні',
+        kallithea: 'Калліфеї',
+        kamari: 'Камарі',
+        kastoria: 'Касторії',
+        lindos: 'Ліндосі',
+        litochoro: 'Літохоро',
+        loutro: 'Лутро',
+        marathon: 'Марафоні',
+        matala: 'Маталі',
+        megalochori: 'Мегалохорі',
+        meteora: 'Метеорі',
+        mycenae: 'Мікенах',
+        monemvasia: 'Монемвасії',
+        nafplio: 'Нафпліоні',
+        paleochora: 'Палеохорі',
+        pella: 'Пеллі',
+        perissa: 'Періссі',
+        pyrgos: 'Піргосі',
+        poros: 'Поросі',
+        rethymno: 'Ретимно',
+        rhodes: 'Родосі',
+        thessaloniki: 'Салоніках',
+        santorini: 'Санторіні',
+        symi: 'Сімі',
+        spetses: 'Спецесі',
+        sounion: 'Суніоні',
+        thirassia: 'Тірасії',
+        tolo: 'Толо',
+        phaistos: 'Фесті',
+        fodele: 'Фоделе',
+        chalki: 'Халкі',
+        chania: 'Ханьї',
+        hersonissos: 'Херсоніссосі',
+
+
         lisbon: 'Лісабоні', porto: 'Порту', faro: 'Фару', sintra: 'Сінтрі',
         berlin: 'Берліні', munich: 'Мюнхені', hamburg: 'Гамбурзі', cologne: 'Кельні'
     };
@@ -186,10 +364,13 @@
 
         const wishes = String(input.wishes || '').trim().slice(0, MAX_WISHES);
 
+        // 'city' (за замовчуванням): вибране місто й околиці; 'country': подорож країною
+        const scope = input.scope === 'country' ? 'country' : 'city';
+
         return {
             ok: true,
             value: {
-                country, city, days, people, pace, interests, startParts,
+                country, city, days, people, pace, interests, startParts, scope,
                 start: startParts ? String(input.start) : '',
                 budget: String(input.budget || ''),
                 wishes
@@ -207,16 +388,23 @@
         return place.rank + matches * 3;
     }
 
-    /** Повертає впорядкований список міст маршруту, починаючи з вибраного. */
+    /**
+     * Повертає впорядкований список міст маршруту, починаючи з вибраного.
+     * scope === 'city'    : додаткові міста лише в радіусі NEARBY_RADIUS_KM від вибраного
+     *                       (Ніцца ніколи не потягне за собою Париж чи Ліон);
+     * scope === 'country' : як раніше, найближчі міста всієї країни.
+     */
     function pickCities(params) {
         const data = window.ViaData;
-        const inCountry = data.citiesOf(params.country.id);
-        const wanted = Math.min(inCountry.length, Math.max(1, Math.ceil(params.days / DAYS_PER_CITY)));
+        const inCountry = data.citiesOf(params.country.id).filter((city) => city.id !== params.city.id);
+        const candidates = params.scope === 'country'
+            ? inCountry
+            : inCountry.filter((city) => distanceKm(params.city, city) <= NEARBY_RADIUS_KM);
+
+        const wanted = Math.min(candidates.length + 1, Math.max(1, Math.ceil(params.days / DAYS_PER_CITY)));
 
         // Додаткові міста: найближчі до вибраного (так маршрут логічніший, а поїздки коротші).
-        // Інтереси впливають на вибір місць усередині міст.
-        const others = inCountry
-            .filter((city) => city.id !== params.city.id)
+        const others = candidates
             .sort((a, b) => distanceKm(params.city, a) - distanceKm(params.city, b)
                 || a.id.localeCompare(b.id))
             .slice(0, wanted - 1);
@@ -437,7 +625,8 @@
                     pace: params.pace,
                     start: params.start,
                     budget: params.budget,
-                    wishes: params.wishes
+                    wishes: params.wishes,
+                    scope: params.scope
                 },
                 stats: {
                     days: params.days,
