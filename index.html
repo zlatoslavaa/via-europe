@@ -1470,16 +1470,17 @@
 
     <!-- 1. JS-бібліотеки через CDN (порядок не важливий, вони незалежні) -->
     <!-- Swiper.js v11 — слайдери -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+     <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <!-- Fancybox v5 — галерея зображень -->
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-
+    <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
     <!-- AOS.js — анімація появи елементів при прокручуванні -->
-    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
     <!-- 2. Ініціалізація бібліотек (має йти ПІСЛЯ самих бібліотек) -->
-    <script src="js/libs-init.js"></script>
+    <script defer src="js/libs-init.js"></script>
 
+    <script defer src="js/storage.js"></script>
+    <script defer src="js/auth.js"></script>
     <!-- 3. Мобільне меню: відкриття, закриття, клавіша Esc, зміна розміру вікна -->
     <script>
       const menuBtn = document.getElementById('menu-btn');
