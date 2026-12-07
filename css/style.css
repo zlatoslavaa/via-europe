@@ -45,11 +45,17 @@
   
   .hero {
     background-color: var(--color-primary);
-    background-image: url('../assets/images/hero.jpg');
+    background-image: url('../assets/images/hero-mobile.webp');
     background-position: center 52%;
     background-repeat: no-repeat;
     background-size: cover;
   }
+  
+  @media (min-width: 768px) {
+  .hero {
+    background-image: url('../assets/images/hero.webp');
+  }
+}
   
   .hero::before {
     position: absolute;
