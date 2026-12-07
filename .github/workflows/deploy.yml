@@ -1,0 +1,39 @@
+name: CI/CD Production Deploy
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Перевірка проєкту перед деплоєм
+        run: |
+          for f in index.html css/tailwind.css robots.txt sitemap.xml; do
+            if [ ! -f "$f" ]; then
+              echo "Немає обов'язкового файлу: $f"
+              exit 1
+            fi
+          done
+          if grep -q "cdn.tailwindcss.com" index.html; then
+            echo "index.html підключає Tailwind через CDN"
+            exit 1
+          fi
+          echo "Перевірка проєкту пройдена"
+
+      - name: Запуск деплою на Vercel (Deploy Hook)
+        env:
+          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "Не задано секрет VERCEL_DEPLOY_HOOK"
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"
+          echo
+          echo "Деплой на Vercel запущено"
