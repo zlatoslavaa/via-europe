@@ -1,54 +1,56 @@
-import re
+
 from pathlib import Path
 from PIL import Image, ImageOps
 
 PLACES = Path("assets/images/places")
-REF_RE = re.compile(r'(places/)([^\'"`\\\r\n]+?)\.jpg')
-FILES = sorted(Path("js").rglob("*.js")) + sorted(Path(".").glob("*.html"))
+
 created = 0
-missing = set()
+skipped = 0
+errors = 0
 
+for src in sorted(PLACES.iterdir()):
 
-def to_webp(name):
-    """Створює WebP 900 px поруч з .jpg. Повертає True, якщо .jpg існує."""
-    global created
-    src = PLACES / f"{name}.jpg"
-    out = PLACES / f"{name}.webp"
-    if not src.exists():
-        return False
-    if not out.exists():
-        try:
-            img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    if not src.is_file():
+        continue
+
+    if src.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+        continue
+
+    # Для кожного формату створюємо окрему назву
+    out = PLACES / f"{src.stem}-{src.suffix[1:].lower()}.webp"
+
+    # Не перезаписуємо вже наявні WebP
+    if out.exists():
+        print(f"ПРОПУЩЕНО (вже існує): {out.name}")
+        skipped += 1
+        continue
+
+    try:
+        with Image.open(src) as original:
+            img = ImageOps.exif_transpose(original)
+
+            if img.mode not in ("RGB", "RGBA"):
+                img = img.convert(
+                    "RGBA" if "transparency" in img.info else "RGB"
+                )
+
             if img.width > 900:
-                img = img.resize((900, round(img.height * 900 / img.width)), Image.LANCZOS)
+                height = round(img.height * 900 / img.width)
+                img = img.resize(
+                    (900, height),
+                    Image.Resampling.LANCZOS
+                )
+
             img.save(out, "WEBP", quality=72, method=4)
-        except Exception as error:
-            print(f"ПОМИЛКА з файлом {name}.jpg: {error}")
-            return False
+
+        print(f"СТВОРЕНО: {src.name} -> {out.name}")
         created += 1
-    return True
 
+    except Exception as error:
+        print(f"ПОМИЛКА: {src.name}: {error}")
+        errors += 1
 
-total = 0
-for path in FILES:
-    with open(path, encoding="utf-8", newline="") as f:
-        text = f.read()
-    changed = [0]
-
-    def repl(m):
-        name = m.group(2)
-        if to_webp(name):
-            changed[0] += 1
-            return m.group(1) + name + ".webp"
-        missing.add(name)
-        return m.group(0)
-
-    new_text = REF_RE.sub(repl, text)
-    if changed[0]:
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(new_text)
-        print(f"{path}: замінено {changed[0]}")
-        total += changed[0]
-
-print(f"Усього замінено посилань: {total}; створено нових WebP: {created}")
-print(f"Посилань на фото, яких немає в папці places (не змінено): {len(missing)}")
+print("\n--- РЕЗУЛЬТАТ ---")
+print(f"Створено нових WebP: {created}")
+print(f"Пропущено: {skipped}")
+print(f"Помилок: {errors}")
