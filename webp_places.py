@@ -1,54 +1,62 @@
-import re
+
 from pathlib import Path
 from PIL import Image, ImageOps
 
-PLACES = Path("assets/images/places")
-REF_RE = re.compile(r'(places/)([^\'"`\\\r\n]+?)\.jpg')
-FILES = sorted(Path("js").rglob("*.js")) + sorted(Path(".").glob("*.html"))
-created = 0
-missing = set()
+BASE = Path("assets/images/places")
+QUALITY = 78
+
+# 1. Перейменування вже створених WebP
+for file in BASE.iterdir():
+    if not file.is_file() or file.suffix.lower() != ".webp":
+        continue
+
+    name = file.stem
+
+    for suffix in ("-jpeg", "-jpg", "-png"):
+        if name.lower().endswith(suffix):
+            name = name[:-len(suffix)]
+            break
+    else:
+        continue
+
+    new_file = file.with_name(name + ".webp")
+
+    if new_file.exists():
+        print(f"Пропущено (файл вже існує): {new_file.name}")
+        continue
+
+    file.rename(new_file)
+    print(f"Перейменовано: {file.name} → {new_file.name}")
 
 
-def to_webp(name):
-    """Створює WebP 900 px поруч з .jpg. Повертає True, якщо .jpg існує."""
-    global created
-    src = PLACES / f"{name}.jpg"
-    out = PLACES / f"{name}.webp"
-    if not src.exists():
-        return False
-    if not out.exists():
-        try:
-            img = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-            if img.width > 900:
-                img = img.resize((900, round(img.height * 900 / img.width)), Image.LANCZOS)
-            img.save(out, "WEBP", quality=72, method=4)
-        except Exception as error:
-            print(f"ПОМИЛКА з файлом {name}.jpg: {error}")
-            return False
-        created += 1
-    return True
+# 2. Конвертація нових JPG, JPEG та PNG
+extensions = {".jpg", ".jpeg", ".png"}
 
+for src in BASE.iterdir():
+    if not src.is_file() or src.suffix.lower() not in extensions:
+        continue
 
-total = 0
-for path in FILES:
-    with open(path, encoding="utf-8", newline="") as f:
-        text = f.read()
-    changed = [0]
+    # Назва без додаткових суфіксів
+    output = src.with_suffix(".webp")
 
-    def repl(m):
-        name = m.group(2)
-        if to_webp(name):
-            changed[0] += 1
-            return m.group(1) + name + ".webp"
-        missing.add(name)
-        return m.group(0)
+    # Не перезаписуємо наявні WebP
+    if output.exists():
+        print(f"Пропущено (WebP вже існує): {output.name}")
+        continue
 
-    new_text = REF_RE.sub(repl, text)
-    if changed[0]:
-        with open(path, "w", encoding="utf-8", newline="") as f:
-            f.write(new_text)
-        print(f"{path}: замінено {changed[0]}")
-        total += changed[0]
+    with Image.open(src) as image:
+        image = ImageOps.exif_transpose(image)
 
-print(f"Усього замінено посилань: {total}; створено нових WebP: {created}")
-print(f"Посилань на фото, яких немає в папці places (не змінено): {len(missing)}")
+        if image.mode not in ("RGB", "RGBA"):
+            image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+
+        image.save(
+            output,
+            "WEBP",
+            quality=QUALITY,
+            method=4
+        )
+
+    print(f"Створено: {output.name}")
+
+print("\nГотово!")
