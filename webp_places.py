@@ -2,55 +2,61 @@
 from pathlib import Path
 from PIL import Image, ImageOps
 
-PLACES = Path("assets/images/places")
+BASE = Path("assets/images/places")
+QUALITY = 78
 
-created = 0
-skipped = 0
-errors = 0
-
-for src in sorted(PLACES.iterdir()):
-
-    if not src.is_file():
+# 1. Перейменування вже створених WebP
+for file in BASE.iterdir():
+    if not file.is_file() or file.suffix.lower() != ".webp":
         continue
 
-    if src.suffix.lower() not in (".jpg", ".jpeg", ".png"):
+    name = file.stem
+
+    for suffix in ("-jpeg", "-jpg", "-png"):
+        if name.lower().endswith(suffix):
+            name = name[:-len(suffix)]
+            break
+    else:
         continue
 
-    # Для кожного формату створюємо окрему назву
-    out = PLACES / f"{src.stem}-{src.suffix[1:].lower()}.webp"
+    new_file = file.with_name(name + ".webp")
 
-    # Не перезаписуємо вже наявні WebP
-    if out.exists():
-        print(f"ПРОПУЩЕНО (вже існує): {out.name}")
-        skipped += 1
+    if new_file.exists():
+        print(f"Пропущено (файл вже існує): {new_file.name}")
         continue
 
-    try:
-        with Image.open(src) as original:
-            img = ImageOps.exif_transpose(original)
+    file.rename(new_file)
+    print(f"Перейменовано: {file.name} → {new_file.name}")
 
-            if img.mode not in ("RGB", "RGBA"):
-                img = img.convert(
-                    "RGBA" if "transparency" in img.info else "RGB"
-                )
 
-            if img.width > 900:
-                height = round(img.height * 900 / img.width)
-                img = img.resize(
-                    (900, height),
-                    Image.Resampling.LANCZOS
-                )
+# 2. Конвертація нових JPG, JPEG та PNG
+extensions = {".jpg", ".jpeg", ".png"}
 
-            img.save(out, "WEBP", quality=72, method=4)
+for src in BASE.iterdir():
+    if not src.is_file() or src.suffix.lower() not in extensions:
+        continue
 
-        print(f"СТВОРЕНО: {src.name} -> {out.name}")
-        created += 1
+    # Назва без додаткових суфіксів
+    output = src.with_suffix(".webp")
 
-    except Exception as error:
-        print(f"ПОМИЛКА: {src.name}: {error}")
-        errors += 1
+    # Не перезаписуємо наявні WebP
+    if output.exists():
+        print(f"Пропущено (WebP вже існує): {output.name}")
+        continue
 
-print("\n--- РЕЗУЛЬТАТ ---")
-print(f"Створено нових WebP: {created}")
-print(f"Пропущено: {skipped}")
-print(f"Помилок: {errors}")
+    with Image.open(src) as image:
+        image = ImageOps.exif_transpose(image)
+
+        if image.mode not in ("RGB", "RGBA"):
+            image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+
+        image.save(
+            output,
+            "WEBP",
+            quality=QUALITY,
+            method=4
+        )
+
+    print(f"Створено: {output.name}")
+
+print("\nГотово!")
